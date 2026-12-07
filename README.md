@@ -26,28 +26,19 @@
 
 ### My changes in this fork
 
-This is [mghazalyh/jellyfin-ios](https://github.com/mghazalyh/jellyfin-ios), a fork of
-[jellyfin/jellyfin-ios](https://github.com/jellyfin/jellyfin-ios). All upstream
+Fork of [jellyfin/jellyfin-ios](https://github.com/jellyfin/jellyfin-ios). Upstream
 documentation below still applies.
 
-On `master` I added an **opt-in PS3 transport parity mode** for diagnosing Live TV
-differences between the PS3 client and iPad:
+**What I added.** An opt-in PS3 mode. The iPad negotiates the same stream format as the
+console and records a short, redacted log you can view or export from Settings. It is off
+by default, so normal playback is unchanged.
 
-- `utils/profiles/ps3-surf.ts` — device profile that asks the server for HTTP MPEG-TS,
-  H.264 baseline ≤720p / level 3.1, stereo MP3.
-- `utils/PS3Diagnostics.js`, `utils/PS3WebTrace.js`, `screens/Ps3DiagnosticsScreen.js` —
-  bounded log (320 records) with view / export / clear in Settings. No raw URLs, bearer
-  tokens, media titles, channel IDs or usernames are stored.
-- `tools/ps3-lab-windows/` — Python desktop lab that sends the same `PlaybackInfo`
-  requests with the PS3 client identity, plus a playback proxy and a deterministic
-  frame/network model. It uses its own DeviceId and never the console's, so it cannot
-  revoke the console's authorization token.
-- `docs/ps3-ios-parity.md` — what this mode can and cannot prove, and which observations
-  are out of scope.
-- `.github/workflows/release-trollstore-ipa.yml` — unsigned TrollStore IPA release build.
+**Why it matters.** The console played a Live TV stream that the iPad would not, and
+nothing recorded what the iPad actually asked for. The mode makes that request visible,
+and a small desktop app can replay it without the console.
 
-The mode is off by default; normal iOS playback is unchanged. Full diff:
-[PR #1](https://github.com/mghazalyh/jellyfin-ios/pull/1) (28 files, +2,698/−888).
+**Proof.** [PR #1](https://github.com/mghazalyh/jellyfin-ios/pull/1) — 28 files, Jest tests
+included, CI green.
 
 Jellyfin for iOS is a mobile app built with [Expo](https://expo.io/) primarily targeting iOS devices. We welcome all contributions and pull requests! If you have a larger feature in mind please open an issue so we can discuss the implementation before you start. We use [GitHub Projects](https://github.com/jellyfin/jellyfin-ios/projects) as a general roadmap for releases.
 
